@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        body {
+            
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: url('./IMAGES/cntus.jpg') no-repeat center center/cover;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .contact-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+        }
+        .contact-container h2 {
+            margin-bottom: 20px;
+            color: #007BFF;
+            font-weight: bold;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-group input, .input-group textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            background: #f3f3f3;
+            border: 2px solid #007BFF;
+            border-radius: 8px;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .input-group input:focus, .input-group textarea:focus {
+            border-color: #0056b3;
+            background: #fff;
+        }
+        .input-group label {
+            position: absolute;
+            top: 14px;
+            left: 15px;
+            transition: 0.3s;
+            color: #777;
+            font-size: 14px;
+            background: white;
+            padding: 0 5px;
+        }
+        .input-group input:focus + label,
+        .input-group input:valid + label,
+        .input-group textarea:focus + label,
+        .input-group textarea:valid + label {
+            top: -10px;
+            font-size: 12px;
+            color: #007BFF;
+        }
+        .contact-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #007BFF, #0056b3);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            color: white;
+            transition: background 0.3s ease;
+        }
+        .contact-btn:hover {
+            background: linear-gradient(to right, #0056b3, #004494);
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-container">
+        <h2>Contact Us</h2>
+        <form>
+            <div class="input-group">
+                <input type="text" id="name" required>
+                <label for="name">Your Name</label>
+            </div>
+            <div class="input-group">
+                <input type="email" id="email" required>
+                <label for="email">Your Email</label>
+            </div>
+            <div class="input-group">
+                <textarea id="message" rows="4" required></textarea>
+                <label for="message">Your Message</label>
+            </div>
+            <button type="submit" class="contact-btn">Send Message</button>
+        </form>
+    </div>
+</body>
+</html>

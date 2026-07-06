@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Standard - Courses</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    function showCourses() {
+      const std = document.getElementById("std").value;
+      const courseSection = document.getElementById("courses");
+
+      if(std === "") {
+        courseSection.innerHTML = "<p class='text-red-500'>Please select a class to see courses.</p>";
+        return;
+      }
+
+      let courses = {
+        "1_std": ["Mathematics", "English", "Drawing", ],
+        "2_std": ["Mathematics", "English Stories", "Science"],
+        "3_std": ["Mathematics", "Environmental Studies", "Computer Basics"],
+        "4_std": ["Mathematics", "Science", "English", "GK"],
+        "5_std": ["Mathematics", "English","Science","Computer","Social Science","Hindi","Gujarati"],
+        "6_std": ["Mathematics", "English","Science","Computer","Social Science","Hindi","Gujarati"],
+        "7_std": ["Mathematics", "English","Science","Computer","Social Science","Hindi","Gujarati"],
+        "8_std": ["Mathematics", "English","Science","Computer","Social Science","Hindi","Gujarati"],
+        "9_std": ["Mathematics", "English","Science","Computer","Social Science","Hindi","Gujarati"],
+        "10_std": ["Mathematics", "English","Science","Computer","Social Science","Hindi","Gujarati"],
+        "11_std": ["English","Accounts","Statistics","Computer/SPCC","Business organization","Hindi/Gujarati","Economics"],
+        "12_std": ["English","Accounts","Statistics","Computer/SPCC","Business organization","Hindi/Gujarati","Economics"]
+      };
+
+      let list = "<ul class='list-disc pl-6 text-lg text-gray-700'>";
+      courses[std].forEach(c => {
+        list += `<li>${c}</li>`;
+      });
+      list += "</ul>";
+
+      courseSection.innerHTML = `
+        <div class='p-5 bg-white shadow-lg rounded-2xl mt-5'>
+          <h2 class='text-xl font-semibold mb-3 text-indigo-600'>Courses for ${std.replace("_", " ")}</h2>
+          ${list}
+        </div>
+      `;
+    }
+  </script>
+</head>
+<body class="bg-gradient-to-r from-indigo-200 via-purple-200 to-pink-200 min-h-screen flex items-center justify-center">
+
+  <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-8">
+    <h1 class="text-2xl font-bold text-center text-indigo-700 mb-6">📚 Student Course</h1>
+
+    <label for="std" class="block text-lg font-medium text-gray-700 mb-2">Select Your Standard:</label>
+    <select id="std" class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400" onchange="showCourses()">
+      <option value="">-- Choose Standard --</option>
+      <option value="1_std">1st Standard</option>
+      <option value="2_std">2nd Standard</option>
+      <option value="3_std">3rd Standard</option>
+      <option value="4_std">4th Standard</option>
+      <option value="5_std">5th Standard</option>
+      <option value="6_std">6th Standard</option>
+      <option value="7_std">7th Standard</option>
+      <option value="8_std">8th Standard</option>
+      <option value="9_std">9th Standard</option>
+      <option value="10_std">10th Standard</option>
+      <option value="11_std">11th Standard</option>
+      <option value="12_std">12th Standard</option>
+    </select>
+
+    <div id="courses" class="mt-6"></div>
+  </div>
+
+</body>
+</html>
